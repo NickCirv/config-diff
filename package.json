@@ -1,0 +1,28 @@
+{
+  "name": "config-diff",
+  "version": "1.0.0",
+  "description": "Intelligently diff config files across formats: .env, JSON, YAML, TOML, INI.",
+  "type": "module",
+  "bin": {
+    "config-diff": "./index.js",
+    "cdiff": "./index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "developer-tools",
+    "cli",
+    "nodejs",
+    "zero-dependencies",
+    "config",
+    "diff",
+    "env",
+    "yaml"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NickCirv/config-diff"
+  }
+}
