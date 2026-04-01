@@ -1,3 +1,5 @@
+![Banner](banner.svg)
+
 # config-diff
 > Intelligently diff config files. .env, JSON, YAML, TOML, INI — all supported.
 
