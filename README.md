@@ -1,40 +1,39 @@
-![Banner](banner.svg)
+<div align="center">
 
 # config-diff
-> Intelligently diff config files. .env, JSON, YAML, TOML, INI — all supported.
 
-```bash
-npx config-diff .env.development .env.production
-npx config-diff config-v1.json config-v2.json
-```
+**Spot every key change between config files — .env, JSON, YAML, TOML, INI.**
 
-```
-config-diff · .env.dev vs .env.prod
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?labelColor=0B0A09)](LICENSE)
+![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen?labelColor=0B0A09)
+![Node >=18](https://img.shields.io/badge/node-%3E%3D18-informational?labelColor=0B0A09)
 
-+ REDIS_URL         (new in production)
-~ NODE_ENV          "development" → "production"
-~ LOG_LEVEL         "debug" → "error"
-- DEBUG_MODE        (only in development)
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-1 added · 1 removed · 2 changed
-```
-
-## Commands
-| Command | Description |
-|---------|-------------|
-| `config-diff <f1> <f2>` | Diff two config files |
-| `--mask-values` | Show *** instead of values |
-| `--ignore <key>` | Ignore a key |
-| `--format json\|patch\|table` | Output format |
-| `--exit-code` | Exit 1 on any diff |
+</div>
 
 ## Install
 ```bash
-npx config-diff
-npm install -g config-diff
+npx github:NickCirv/config-diff <file1> <file2>
 ```
 
+## Usage
+```bash
+# Compare two .env files
+npx github:NickCirv/config-diff .env.development .env.production
+
+# Compare JSON configs, mask secret values, exit 1 if any diff
+npx github:NickCirv/config-diff config-v1.json config-v2.json --mask-values --exit-code
+```
+
+| Flag | Description |
+|------|-------------|
+| `--show-equal` | Also show keys that are identical |
+| `--mask-values` | Show `***` instead of actual values |
+| `--ignore <key>` | Ignore a key (repeat for multiple) |
+| `--format <fmt>` | Output format: `default` \| `json` \| `table` \| `patch` |
+| `--exit-code` | Exit with code 1 if any differences found |
+
+## What it does
+Parses two config files — auto-detecting format from extension or content — then produces a coloured diff of added, removed, and changed keys. Nested JSON/YAML objects are flattened to dot-notation keys before comparison, so every leaf value is compared directly. Output can be coloured terminal text, JSON, table, or unified-patch format.
+
 ---
-**Zero dependencies** · **Node 18+** · Made by [NickCirv](https://github.com/NickCirv) · MIT
+<sub>Zero dependencies · Node >=18 · MIT · by <a href="https://github.com/NickCirv">NickCirv</a></sub>
