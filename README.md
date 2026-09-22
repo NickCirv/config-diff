@@ -1,39 +1,61 @@
-<div align="center">
+![Nicholas Ashkar — config-diff](assets/nicholas-ashkar/banner.png)
 
 # config-diff
 
-**Spot every key change between config files — .env, JSON, YAML, TOML, INI.**
+Compares flattened key/value data across environment and configuration files.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue?labelColor=0B0A09)](LICENSE)
-![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen?labelColor=0B0A09)
-![Node >=18](https://img.shields.io/badge/node-%3E%3D18-informational?labelColor=0B0A09)
 
-</div>
 
-## Install
-```bash
-npx github:NickCirv/config-diff <file1> <file2>
-```
 
-## Usage
-```bash
-# Compare two .env files
-npx github:NickCirv/config-diff .env.development .env.production
+<a id="usage"></a>
 
-# Compare JSON configs, mask secret values, exit 1 if any diff
-npx github:NickCirv/config-diff config-v1.json config-v2.json --mask-values --exit-code
-```
+<a id="compare-two-env-files"></a>
 
-| Flag | Description |
-|------|-------------|
-| `--show-equal` | Also show keys that are identical |
-| `--mask-values` | Show `***` instead of actual values |
-| `--ignore <key>` | Ignore a key (repeat for multiple) |
-| `--format <fmt>` | Output format: `default` \| `json` \| `table` \| `patch` |
-| `--exit-code` | Exit with code 1 if any differences found |
+<a id="compare-json-configs-mask-secret-values-exit-1-if-any-diff"></a>
 
 ## What it does
-Parses two config files — auto-detecting format from extension or content — then produces a coloured diff of added, removed, and changed keys. Nested JSON/YAML objects are flattened to dot-notation keys before comparison, so every leaf value is compared directly. Output can be coloured terminal text, JSON, table, or unified-patch format.
 
----
-<sub>Zero dependencies · Node >=18 · MIT · by <a href="https://github.com/NickCirv">NickCirv</a></sub>
+- Environment, JSON, YAML, TOML and INI input.
+- Ignored/equal keys.
+- Masked values.
+- Multiple output formats.
+
+
+<a id="install"></a>
+
+## Quickstart
+
+Prerequisites: Node.js `>=20` and npm. The checkout below pins the source used for this documentation.
+
+```sh
+git clone https://github.com/NickCirv/config-diff.git
+cd config-diff
+git checkout ed9b5c022a0cdae4c230b2ca477478600c0ac198
+node index.js package.json package.json --mask-values --exit-code
+```
+
+**Expected behavior (illustrative, not captured):** Compares the manifest with itself; expected difference count is zero.
+
+Examples are source-inspected, **not runtime-tested**. See the research record for verification gaps.
+
+## Boundaries and data
+
+YAML, TOML and INI parsing is deliberately limited and may not preserve full-format semantics. --mask-values changes display, not the sensitivity of source files; JSON/patch outputs need review.
+
+## Development
+
+The manifest defines `npm test` as:
+
+```sh
+node --test
+```
+
+The captured suite is a smoke check, not end-to-end behavior coverage. Examples include “entry is valid JavaScript”. Tests were not run for this documentation revision.
+
+See [implementation and command reference](docs/REFERENCE.md) for the package scripts and inspected interfaces, and [research record](docs/RESEARCH.md) for the pinned source, document decisions and unresolved checks.
+
+## License and contact
+
+See [LICENSE](LICENSE) for the original terms and attribution. Legal text is unchanged.
+
+[Nicholas Ashkar](https://nicholashkar.com/) · [Discuss a project](https://nicholashkar.com/#oxblood-contact)
